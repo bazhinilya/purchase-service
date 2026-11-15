@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: purchase-service
+
+  main:
+    web-application-type: reactive
+
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
+    consumer:
+      group-id: ${SPRING_KAFKA_CONSUMER_GROUP_ID:purchases-service}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        spring.json.trusted.packages: ru.wood.purchase_service.command.model,ru.wood.purchase_service.events.model
+        spring.json.type.mapping: purchase.create:ru.wood.purchase_service.command.model.PurchaseCreateCommand,purchase.delete:ru.wood.purchase_service.command.model.PurchaseDeleteCommand,purchase.created:ru.wood.purchase_service.infrastructure.events.model.PurchaseCreatedEvent,purchase.deleted:ru.wood.purchase_service.infrastructure.events.model.PurchaseDeletedEvent
+        spring.json.value.default.type: ru.wood.purchase_service.command.model.PurchaseCommand
+        spring.json.use.type.headers: false
+    listener:
+      ack-mode: manual
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:purchase_service}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  jackson:
+    default-property-inclusion: non_null
+
+outbox:
+  poll-interval: 2000
+
+server:
+  port: ${SERVER_PORT:8082}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    root: INFO
+    ru.wood.purchase_service: DEBUG
+    org.apache.kafka: INFO
+    org.springframework.kafka: DEBUG
+    org.springframework.r2dbc: DEBUG
+    org.springframework.boot.autoconfigure: INFO
+    org.springframework.boot.autoconfigure.kafka: DEBUG
+    org.springframework.integration.config: DEBUG
