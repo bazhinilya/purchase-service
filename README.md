@@ -1,6 +1,10 @@
 # purchase-service
 
-Downstream microservice: consumes commands from Kafka and performs domain actions on purchases.
+Downstream microservice that consumes commands from Kafka and performs domain actions on purchases.
+
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.3.10-purple.svg)](https://kotlinlang.org)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1.2-brightgreen.svg)](https://spring.io/projects/spring-boot)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
 
 ## Tech Stack
 
@@ -97,3 +101,15 @@ src/main/kotlin/ru/wood/purchase_service/
 ```bash
 ./gradlew build
 ```
+
+## Contributing
+
+We welcome contributions! Please take a moment to review our guidelines:
+
+- [Contributing Guide](CONTRIBUTING.md) — how to contribute
+- [Code of Conduct](CODE_OF_CONDUCT.md) — behavior expectations
+- [Security Policy](SECURITY.md) — reporting vulnerabilities
+
+## License
+
+This project is licensed under the [GPL-3.0 License](LICENSE) — see the LICENSE file for details.
