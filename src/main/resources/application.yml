@@ -1,9 +1,11 @@
 spring:
   application:
     name: purchase-service
-
   main:
     web-application-type: reactive
+  grpc:
+    server:
+      port: ${GRPC_PORT:9090}
 
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
@@ -13,9 +15,8 @@ spring:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
       properties:
-        spring.json.trusted.packages: ru.wood.purchase_service.command.model,ru.wood.purchase_service.events.model
-        spring.json.type.mapping: purchase.create:ru.wood.purchase_service.command.model.PurchaseCreateCommand,purchase.delete:ru.wood.purchase_service.command.model.PurchaseDeleteCommand,purchase.created:ru.wood.purchase_service.infrastructure.events.model.PurchaseCreatedEvent,purchase.deleted:ru.wood.purchase_service.infrastructure.events.model.PurchaseDeletedEvent
-        spring.json.value.default.type: ru.wood.purchase_service.command.model.PurchaseCommand
+        spring.json.trusted.packages: ru.wood.purchase_service.domain.events
+        spring.json.type.mapping: purchase.created:ru.wood.purchase_service.domain.events.PurchaseCreated,purchase.deleted:ru.wood.purchase_service.domain.events.PurchaseDeleted
         spring.json.use.type.headers: false
     listener:
       ack-mode: manual

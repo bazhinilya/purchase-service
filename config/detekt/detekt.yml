@@ -1,0 +1,8 @@
+style:
+  UnusedImport:
+    active: true
+
+ktlint:
+  NoUnusedImports:
+    active: true
+    autoCorrect: true

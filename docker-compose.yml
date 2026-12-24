@@ -37,18 +37,13 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command: |
       "
-      echo 'Creating topics...'
-      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create \
-        --if-not-exists \
-        --topic purchases.commands \
-        --partitions 3 \
-        --replication-factor 1
+      echo 'Creating topic...'
       /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create \
         --if-not-exists \
         --topic purchases.events \
         --partitions 3 \
         --replication-factor 1
-      echo 'Topics created.'
+      echo 'Topic created.'
       "
     networks:
       - purchase-track
